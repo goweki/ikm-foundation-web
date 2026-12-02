@@ -32,7 +32,7 @@ export function getApplicationStatus(page: FormName): ApplicationStatus {
   const schedule = applicationWindows[page];
 
   console.log(`page:`, page);
-  console.log(`schedule: `, schedule);
+  console.log(`schedule: `, JSON.stringify(schedule));
 
   // Always-open programmes
   if (schedule.alwaysOpen) {
