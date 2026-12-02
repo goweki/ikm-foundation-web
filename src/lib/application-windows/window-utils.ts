@@ -31,6 +31,7 @@ function formatKenyaTimestamp(date: Date) {
   }).format(date);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function writeApplicationWindowLog(page: FormName, status: string, now: Date) {
   const logPath =
     process.env.APPLICATION_WINDOW_LOG_PATH ??
