@@ -13,9 +13,8 @@ const kenyaDateFormatter = new Intl.DateTimeFormat("en-CA", {
 
 function getKenyaYear(date: Date) {
   return Number(
-    kenyaDateFormatter
-      .formatToParts(date)
-      .find((part) => part.type === "year")?.value,
+    kenyaDateFormatter.formatToParts(date).find((part) => part.type === "year")
+      ?.value,
   );
 }
 
@@ -92,7 +91,7 @@ export function getApplicationStatus(page: FormName): ApplicationStatus {
   // Always-open programmes
   if (schedule.alwaysOpen) {
     const now = new Date();
-    writeApplicationWindowLog(page, "open", now);
+    // writeApplicationWindowLog(page, "open", now);
     return {
       status: "open",
       opensAt: now,
@@ -113,7 +112,7 @@ export function getApplicationStatus(page: FormName): ApplicationStatus {
   // Currently open?
   for (const window of windows) {
     if (now >= window.opensAt && now <= window.closesAt) {
-      writeApplicationWindowLog(page, "open", now);
+      // writeApplicationWindowLog(page, "open", now);
       return {
         status: "open",
         opensAt: window.opensAt,
@@ -125,7 +124,7 @@ export function getApplicationStatus(page: FormName): ApplicationStatus {
   // Upcoming later this year?
   for (const window of windows) {
     if (now < window.opensAt) {
-      writeApplicationWindowLog(page, "upcoming", now);
+      // writeApplicationWindowLog(page, "upcoming", now);
       return {
         status: "upcoming",
         opensAt: window.opensAt,
@@ -144,7 +143,7 @@ export function getApplicationStatus(page: FormName): ApplicationStatus {
     return a.open.day - b.open.day;
   })[0];
 
-  writeApplicationWindowLog(page, "closed", now);
+  // writeApplicationWindowLog(page, "closed", now);
 
   return {
     status: "closed",
