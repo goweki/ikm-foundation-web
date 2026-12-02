@@ -10,6 +10,7 @@ interface Props {
 
 const dateFormatter = new Intl.DateTimeFormat("en-KE", {
   dateStyle: "long",
+  timeZone: "Africa/Nairobi",
   //   timeStyle: "short",
 });
 

@@ -69,6 +69,19 @@ The workflow:
 
 The cPanel server must run the Next.js standalone application using server.js.
 
+### Application window logs
+
+The scholarship application route writes one JSON log record per request to
+`logs/application-windows.log` under the Node.js application's working directory.
+Each record includes the UTC timestamp, Nairobi local time, programme, and
+calculated status. The deployment workflow excludes `logs/` so these runtime
+logs survive later FTP deployments. View or download the file in cPanel File
+Manager from the Node.js application's root directory.
+
+To store logs outside the deployed application directory, set the cPanel Node.js
+application environment variable `APPLICATION_WINDOW_LOG_PATH` to an absolute
+writable path, then restart the application.
+
 ## Project Structure
 
 ```
