@@ -31,6 +31,9 @@ function createDate(year: number, boundary: WindowBoundary, isClosing = false) {
 export function getApplicationStatus(page: FormName): ApplicationStatus {
   const schedule = applicationWindows[page];
 
+  console.log(`page:`, page);
+  console.log(`schedule: `, schedule);
+
   // Always-open programmes
   if (schedule.alwaysOpen) {
     return {
